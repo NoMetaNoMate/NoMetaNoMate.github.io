@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>NoMetaNoMate — L’art ASCII en mouvement</title>
+  <meta name="description" content="Portfolio personnel de NoMetaNoMate, UX/UI Designer : neuf pièces cinétiques en art ASCII, entre typographie, code et mouvement.">
+  <meta name="author" content="NoMetaNoMate">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#070707" id="meta-theme-color">
+  <meta name="robots" content="index, follow">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NoMetaNoMate">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="NoMetaNoMate — L’art ASCII en mouvement">
+  <meta property="og:description" content="Neuf pièces cinétiques en art ASCII. Une galerie personnelle signée NoMetaNoMate, UX/UI Designer.">
+  <meta property="og:url" content="https://nometanomate.github.io/">
+  <meta property="og:image" content="https://nometanomate.github.io/assets/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="NoMetaNoMate — L’art ASCII en mouvement, aperçu de la galerie">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="NoMetaNoMate — L’art ASCII en mouvement">
+  <meta name="twitter:description" content="Neuf pièces cinétiques en art ASCII. Une galerie personnelle signée NoMetaNoMate, UX/UI Designer.">
+  <meta name="twitter:image" content="https://nometanomate.github.io/assets/og-cover.jpg">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/instrument-serif-latin-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/instrument-serif-latin-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/geist-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/geist-mono-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.add('js');
+      try {
+        var saved = localStorage.getItem('nmm-theme');
+        if (saved === 'light' || saved === 'dark') root.dataset.theme = saved;
+      } catch (e) {}
+      // Filet de sécurité : si app.js ne se charge pas, le contenu reste visible.
+      window.setTimeout(function () {
+        if (window.__NMM_READY) return;
+        var nodes = document.querySelectorAll('[data-reveal]');
+        for (var i = 0; i < nodes.length; i += 1) nodes[i].classList.add('is-visible');
+      }, 1600);
+    }());
+  </script>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#galerie">Aller à la galerie</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="#top" aria-label="NoMetaNoMate — Retour en haut">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="brand__name">NoMetaNoMate</span>
+        <span class="brand__role" aria-hidden="true">UX/UI</span>
+      </a>
+
+      <div class="site-header__right">
+        <nav class="site-nav" aria-label="Navigation principale">
+          <a href="#galerie">Galerie</a>
+          <a href="#demarche">Démarche</a>
+          <a class="site-nav__ext" href="https://github.com/NoMetaNoMate" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+        </nav>
+
+        <button class="theme-toggle" id="theme-toggle" type="button" role="switch" aria-checked="false">
+          <span class="sr-only">Mode clair</span>
+          <span class="theme-toggle__label" id="theme-toggle-label" aria-hidden="true">Sombre</span>
+          <span class="theme-toggle__track" aria-hidden="true"><span class="theme-toggle__thumb"></span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="page">
+    <!-- ───────────────────────────── HERO ───────────────────────────── -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero__glow" aria-hidden="true"></div>
+      <div class="container hero__inner">
+        <div class="hero__meta" data-reveal>
+          <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span> Portfolio — Vol. 01 <span class="eyebrow__slash" aria-hidden="true">/</span> Édition 2026</p>
+          <p class="mono-note">Art ASCII &amp; design d’interface</p>
+        </div>
+
+        <h1 class="hero__title" id="hero-title" data-reveal style="--reveal-delay: 80ms">
+          <span class="hero__line">L’art ASCII,</span>
+          <span class="hero__line hero__line--indent">en <em>mouvement</em><span class="hero__period" aria-hidden="true">.</span></span>
+        </h1>
+
+        <div class="hero__bottom">
+          <div class="hero__copy" data-reveal style="--reveal-delay: 160ms">
+            <p class="hero__lead">Neuf pièces cinétiques, générées caractère par caractère. Une exploration personnelle où la rigueur du terminal rencontre la sensibilité d’un UX/UI Designer.</p>
+
+            <dl class="hero__stats">
+              <div class="hero__stat"><dt>Pièces</dt><dd>09</dd></div>
+              <div class="hero__stat"><dt>Catégories</dt><dd>04</dd></div>
+              <div class="hero__stat"><dt>Son</dt><dd>00</dd></div>
+            </dl>
+
+            <a class="hero__scroll" href="#galerie">
+              <span>Défiler pour explorer</span>
+              <span class="hero__scroll-line" aria-hidden="true"></span>
+            </a>
+          </div>
+
+          <aside class="signal-card" aria-label="Sphère ASCII animée" data-reveal style="--reveal-delay: 220ms">
+            <div class="signal-card__head" aria-hidden="true">
+              <span><i class="signal-card__live"></i> Signal live</span>
+              <span>ORB.01 / 2026</span>
+            </div>
+            <div class="signal-card__canvas-wrap">
+              <canvas id="hero-orb" class="signal-card__canvas" role="img" aria-label="Sphère en art ASCII en rotation, traversée par un anneau rouge"></canvas>
+            </div>
+            <div class="signal-card__foot" aria-hidden="true">
+              <span id="orb-yaw">YAW 000°</span>
+              <span>ASCII · TEMPS RÉEL</span>
+              <span class="signal-card__rec">REC</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────────────────────── TICKER ───────────────────────────── -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track">
+        <div class="ticker__group">
+          <span>Aurora Boréale</span><i class="ticker__sep"></i>
+          <span>Scarlet Darkness</span><i class="ticker__sep"></i>
+          <span>Malenia l’Écarlate</span><i class="ticker__sep"></i>
+          <span>Madara Uchiha</span><i class="ticker__sep"></i>
+          <span>Singularité Dorée</span><i class="ticker__sep"></i>
+          <span>Betta Nocturne</span><i class="ticker__sep"></i>
+          <span>Vegeta Ultra Ego</span><i class="ticker__sep"></i>
+          <span>Méduse Fantôme</span><i class="ticker__sep"></i>
+          <span>Goth Girl Violette</span><i class="ticker__sep"></i>
+        </div>
+        <div class="ticker__group">
+          <span>Aurora Boréale</span><i class="ticker__sep"></i>
+          <span>Scarlet Darkness</span><i class="ticker__sep"></i>
+          <span>Malenia l’Écarlate</span><i class="ticker__sep"></i>
+          <span>Madara Uchiha</span><i class="ticker__sep"></i>
+          <span>Singularité Dorée</span><i class="ticker__sep"></i>
+          <span>Betta Nocturne</span><i class="ticker__sep"></i>
+          <span>Vegeta Ultra Ego</span><i class="ticker__sep"></i>
+          <span>Méduse Fantôme</span><i class="ticker__sep"></i>
+          <span>Goth Girl Violette</span><i class="ticker__sep"></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- ───────────────────────────── GALERIE ───────────────────────────── -->
+    <section class="gallery" id="galerie" aria-labelledby="gallery-title">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <div class="section-head__top">
+            <p class="eyebrow"><span class="eyebrow__num">01</span> Galerie</p>
+            <p class="mono-note">Index des pièces — 2026</p>
+          </div>
+          <div class="section-head__main">
+            <h2 class="section-head__title" id="gallery-title">Neuf pièces, <em>neuf signaux</em><span class="accent">.</span></h2>
+            <p class="section-head__lead">Chaque boucle est une étude de caractères. Survolez pour animer, cliquez pour ouvrir la pièce en plein écran.</p>
+          </div>
+        </header>
+      </div>
+
+      <div class="filterbar" id="filterbar">
+        <div class="container filterbar__inner">
+          <div class="filters" role="group" aria-label="Filtrer les pièces par catégorie">
+            <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">
+              <span class="filter__label">Tout</span><span class="filter__count">09</span>
+            </button>
+            <button class="filter" type="button" data-filter="original" aria-pressed="false">
+              <span class="filter__label">Original</span><span class="filter__count">01</span>
+            </button>
+            <button class="filter" type="button" data-filter="anime" aria-pressed="false">
+              <span class="filter__label">Anime</span><span class="filter__count">02</span>
+            </button>
+            <button class="filter" type="button" data-filter="dark-fantasy" aria-pressed="false">
+              <span class="filter__label">Dark Fantasy</span><span class="filter__count">02</span>
+            </button>
+            <button class="filter" type="button" data-filter="nature-espace" aria-pressed="false">
+              <span class="filter__label">Nature/Espace</span><span class="filter__count">04</span>
+            </button>
+          </div>
+          <p class="filterbar__count mono-note" aria-hidden="true"><span id="visible-count">09</span> / 09 visibles</p>
+          <p class="sr-only" id="filter-status" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="gallery__grid" id="gallery-grid">
+          <!-- 01 -->
+          <article class="piece" data-id="scarlet-darkness" data-category="original" style="--vt-name: piece-01; --order: 0" data-reveal>
+            <div class="piece__frame">
+              <video class="piece__video" muted loop playsinline preload="metadata" poster="assets/posters/scarlet-darkness.webp" data-src="scarlet-darkness-ascii-1080p.mp4" width="1120" height="630" tabindex="-1" aria-hidden="true" disablepictureinpicture></video>
+              <span class="piece__scrim" aria-hidden="true"></span>
+              <span class="piece__num" aria-hidden="true">01</span>
+              <span class="piece__cat">Original</span>
+              <span class="piece__hint" aria-hidden="true"><i class="piece__hint-dot"></i><span class="piece__hint-idle">Survoler pour lire</span><span class="piece__hint-loading">Chargement…</span><span class="piece__hint-play">Lecture en cours</span></span>
+              <span class="piece__expand" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+              </span>
+              <button class="piece__trigger" type="button" data-open="scarlet-darkness" aria-label="Ouvrir la pièce Scarlet Darkness en plein écran"></button>
+            </div>
+            <div class="piece__meta">
+              <div class="piece__heading">
+                <h3 class="piece__title">Scarlet <em>Darkness</em></h3>
+                <p class="piece__tags">Rouge · Silhouette · Abstrait</p>
+              </div>
+              <span class="piece__arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+              </span>
+            </div>
+          </article>
+
+          <!-- 02 -->
+          <article class="piece" data-id="aurora" data-category="nature-espace" style="--vt-name: piece-02; --order: 1" data-reveal>
+            <div class="piece__frame">
+              <video class="piece__video" muted loop playsinline preload="metadata" poster="assets/posters/aurora.webp" data-src="aurora-ascii-1080p.mp4" width="1120" height="630" tabindex="-1" aria-hidden="true" disablepictureinpicture></video>
+              <span class="piece__scrim" aria-hidden="true"></span>
+              <span class="piece__num" aria-hidden="true">02</span>
+              <span class="piece__cat">Nature/Espace</span>
+              <span class="piece__hint" aria-hidden="true"><i class="piece__hint-dot"></i><span class="piece__hint-idle">Survoler pour lire</span><span class="piece__hint-loading">Chargement…</span><span class="piece__hint-play">Lecture en cours</span></span>
+              <span class="piece__expand" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+              </span>
+              <button class="piece__trigger" type="button" data-open="aurora" aria-label="Ouvrir la pièce Aurora Boréale en plein écran"></button>
+            </div>
+            <div class="piece__meta">
+              <div class="piece__heading">
+                <h3 class="piece__title">Aurora <em>Boréale</em></h3>
+                <p class="piece__tags">Nature · Aurore · Vert · Nuit</p>
+              </div>
+              <span class="piece__arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+              </span>
+            </div>
+          </article>
+
+          <!-- 03 -->
+          <article class="piece" data-id="malenia" data-category="dark-fantasy" style="--vt-name: piece-03; --order: 2" data-reveal>
+            <div class="piece__frame">
+              <video class="piece__video" muted loop playsinline preload="metadata" poster="assets/posters/malenia.webp" data-src="malenia-ascii-4k.mp4" width="1120" height="630" tabindex="-1" aria-hidden="true" disablepictureinpicture></video>
+              <span class="piece__scrim" aria-hidden="true"></span>
+              <span class="piece__num" aria-hidden="true">03</span>
+              <span class="piece__cat">Dark Fantasy</span>
+              <span class="piece__hint" aria-hidden="true"><i class="piece__hint-dot"></i><span class="piece__hint-idle">Survoler pour lire</span><span class="piece__hint-loading">Chargement…</span><span class="piece__hint-play">Lecture en cours</span></span>
+              <span class="piece__expand" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+              </span>
+              <button class="piece__trigger" type="button" data-open="malenia" aria-label="Ouvrir la pièce Malenia l’Écarlate en plein écran"></button>
+            </div>
+            <div class="piece__meta">
+              <div class="piece__heading">
+                <h3 class="piece__title">Malenia <em>l’Écarlate</em></h3>
+                <p class="piece__tags">Elden Ring · Écarlate · 4K</p>
+              </div>
+              <span class="piece__arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+              </span>
+            </div>
+          </article>
+
+          <!-- 04 -->
+          <article class="piece" data-id="goth-girl" data-category="dark-fantasy" style="--vt-name: piece-04; --order: 3" data-reveal>
+            <div class="piece__frame">
+              <video class="piece__video" muted loop playsinline preload="metadata" poster="assets/posters/goth-girl.webp" data-src="goth-girl-violet-moewalls-com-ascii-couleurs-1080p.mp4" width="1120" height="630" tabindex="-1" aria-hidden="true" disablepictureinpicture></video>
+              <span class="piece__scrim" aria-hidden="true"></span>
+              <span class="piece__num" aria-hidden="true">04</span>
+              <span class="piece__cat">Dark Fantasy</span>
+              <span class="piece__hint" aria-hidden="true"><i class="piece__hint-dot"></i><span class="piece__hint-idle">Survoler pour lire</span><span class="piece__hint-loading">Chargement…</span><span class="piece__hint-play">Lecture en cours</span></span>
+              <span class="piece__expand" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+              </span>
+              <button class="piece__trigger" type="button" data-open="goth-girl" aria-label="Ouvrir la pièce Goth Girl Violette en plein écran"></button>
+            </div>
+            <div class="piece__meta">
+              <div class="piece__heading">
+                <h3 class="piece__title">Goth Girl <em>Violette</em></h3>
+                <p class="piece__tags">Portrait · Violet · Gothique</p>
+              </div>
+              <span class="piece__arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+              </span>
+            </div>
+          </article>
+
+          <!-- 05 -->
+          <article class="piece" data-id="blackhole" data-category="nature-espace" style="--vt-name: piece-05; --order: 4" data-reveal>
+            <div class="piece__frame">
+              <video class="piece__video" muted loop playsinline preload="metadata" poster="assets/posters/blackhole.webp" data-src="blackhole-ascii-1080p.mp4" width="1120" height="630" tabindex="-1" aria-hidden="true" disablepictureinpicture></video>
+              <span class="piece__scrim" aria-hidden="true"></span>
+              <span class="piece__num" aria-hidden="true">05</span>
+              <span class="piece__cat">Nature/Espace</span>
+              <span class="piece__hint" aria-hidden="true"><i class="piece__hint-dot"></i><span class="piece__hint-idle">Survoler pour lire</span><span class="piece__hint-loading">Chargement…</span><span class="piece__hint-play">Lecture en cours</span></span>
+              <span class="piece__expand" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+              </span>
+              <button class="piece__trigger" type="button" data-open="blackhole" aria-label="Ouvrir la pièce Singularité Dorée en plein écran"></button>
+            </div>
+            <div class="piece__meta">
+              <div class="piece__heading">
+                <h3 class="piece__title">Singularité <em>Dorée</em></h3>
+                <p class="piece__tags">Espace · Or · Gravité · Orbite</p>
+              </div>
+              <span class="piece__arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+              </span>
+            </div>
+          </article>
+
+          <!-- 06 -->
+          <article class="piece" data-id="madara" data-category="anime" style="--vt-name: piece-06; --order: 5" data-reveal>
+            <div class="piece__frame">
+              <video class="piece__video" muted loop playsinline preload="metadata" poster="assets/posters/madara.webp" data-src="madara-uchiha-silver-surfer-moewalls-com-ascii-couleurs-1080p.mp4" width="1120" height="630" tabindex="-1" aria-hidden="true" disablepictureinpicture></video>
+              <span class="piece__scrim" aria-hidden="true"></span>
+              <span class="piece__num" aria-hidden="true">06</span>
+              <span class="piece__cat">Anime</span>
+              <span class="piece__hint" aria-hidden="true"><i class="piece__hint-dot"></i><span class="piece__hint-idle">Survoler pour lire</span><span class="piece__hint-loading">Chargement…</span><span class="piece__hint-play">Lecture en cours</span></span>
+              <span class="piece__expand" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+              </span>
+              <button class="piece__trigger" type="button" data-open="madara" aria-label="Ouvrir la pièce Madara Uchiha en plein écran"></button>
+            </div>
+            <div class="piece__meta">
+              <div class="piece__heading">
+                <h3 class="piece__title">Madara <em>Uchiha</em></h3>
+                <p class="piece__tags">Naruto · Monochrome · Portrait</p>
+              </div>
+              <span class="piece__arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+              </span>
+            </div>
+          </article>
+
+          <!-- 07 -->
+          <article class="piece" data-id="betta-fish" data-category="nature-espace" style="--vt-name: piece-07; --order: 6" data-reveal>
+            <div class="piece__frame">
+              <video class="piece__video" muted loop playsinline preload="metadata" poster="assets/posters/betta-fish.webp" data-src="betta-fish-ascii-1080p.mp4" width="1120" height="630" tabindex="-1" aria-hidden="true" disablepictureinpicture></video>
+              <span class="piece__scrim" aria-hidden="true"></span>
+              <span class="piece__num" aria-hidden="true">07</span>
+              <span class="piece__cat">Nature/Espace</span>
+              <span class="piece__hint" aria-hidden="true"><i class="piece__hint-dot"></i><span class="piece__hint-idle">Survoler pour lire</span><span class="piece__hint-loading">Chargement…</span><span class="piece__hint-play">Lecture en cours</span></span>
+              <span class="piece__expand" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+              </span>
+              <button class="piece__trigger" type="button" data-open="betta-fish" aria-label="Ouvrir la pièce Betta Nocturne en plein écran"></button>
+            </div>
+            <div class="piece__meta">
+              <div class="piece__heading">
+                <h3 class="piece__title">Betta <em>Nocturne</em></h3>
+                <p class="piece__tags">Nature · Betta · Rose · Fluide</p>
+              </div>
+              <span class="piece__arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+              </span>
+            </div>
+          </article>
+
+          <!-- 08 -->
+          <article class="piece" data-id="vegeta" data-category="anime" style="--vt-name: piece-08; --order: 7" data-reveal>
+            <div class="piece__frame">
+              <video class="piece__video" muted loop playsinline preload="metadata" poster="assets/posters/vegeta.webp" data-src="vegeta-ultra-ego-ascii-1080p.mp4" width="1120" height="630" tabindex="-1" aria-hidden="true" disablepictureinpicture></video>
+              <span class="piece__scrim" aria-hidden="true"></span>
+              <span class="piece__num" aria-hidden="true">08</span>
+              <span class="piece__cat">Anime</span>
+              <span class="piece__hint" aria-hidden="true"><i class="piece__hint-dot"></i><span class="piece__hint-idle">Survoler pour lire</span><span class="piece__hint-loading">Chargement…</span><span class="piece__hint-play">Lecture en cours</span></span>
+              <span class="piece__expand" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+              </span>
+              <button class="piece__trigger" type="button" data-open="vegeta" aria-label="Ouvrir la pièce Vegeta Ultra Ego en plein écran"></button>
+            </div>
+            <div class="piece__meta">
+              <div class="piece__heading">
+                <h3 class="piece__title">Vegeta <em>Ultra Ego</em></h3>
+                <p class="piece__tags">Dragon Ball · Violet · Énergie</p>
+              </div>
+              <span class="piece__arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+              </span>
+            </div>
+          </article>
+
+          <!-- 09 -->
+          <article class="piece" data-id="jellyfish" data-category="nature-espace" style="--vt-name: piece-09; --order: 8" data-reveal>
+            <div class="piece__frame">
+              <video class="piece__video" muted loop playsinline preload="metadata" poster="assets/posters/jellyfish.webp" data-src="jellyfish-ascii-1080p.mp4" width="1120" height="630" tabindex="-1" aria-hidden="true" disablepictureinpicture></video>
+              <span class="piece__scrim" aria-hidden="true"></span>
+              <span class="piece__num" aria-hidden="true">09</span>
+              <span class="piece__cat">Nature/Espace</span>
+              <span class="piece__hint" aria-hidden="true"><i class="piece__hint-dot"></i><span class="piece__hint-idle">Survoler pour lire</span><span class="piece__hint-loading">Chargement…</span><span class="piece__hint-play">Lecture en cours</span></span>
+              <span class="piece__expand" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+              </span>
+              <button class="piece__trigger" type="button" data-open="jellyfish" aria-label="Ouvrir la pièce Méduse Fantôme en plein écran"></button>
+            </div>
+            <div class="piece__meta">
+              <div class="piece__heading">
+                <h3 class="piece__title">Méduse <em>Fantôme</em></h3>
+                <p class="piece__tags">Nature · Méduse · Cyan · Biologie</p>
+              </div>
+              <span class="piece__arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+              </span>
+            </div>
+          </article>
+        </div>
+
+        <div class="gallery__end">
+          <span class="mono-note">Fin de l’index — 09 / 09</span>
+          <span class="mono-note">Boucles MP4 silencieuses · 1080p &amp; 4K</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────────────────────── DÉMARCHE ───────────────────────────── -->
+    <section class="about" id="demarche" aria-labelledby="about-title">
+      <div class="container">
+        <div class="section-meta" data-reveal>
+          <p class="eyebrow"><span class="eyebrow__num">02</span> Démarche</p>
+          <p class="mono-note">NoMetaNoMate — UX/UI Designer</p>
+        </div>
+
+        <div class="about__grid">
+          <div class="about__intro" data-reveal>
+            <h2 class="about__title" id="about-title">Le caractère est <em>l’unité</em> minimale du design<span class="accent">.</span></h2>
+          </div>
+          <div class="about__copy" data-reveal style="--reveal-delay: 120ms">
+            <p class="about__lead">Je conçois des interfaces numériques. Ici, j’explore la même exigence à contre-courant&nbsp;: construire une image entière avec quelques caractères.</p>
+            <p>Cette galerie rassemble neuf boucles silencieuses, pensées comme des pièces de typographie en mouvement. Pas de vente, pas de vitrine&nbsp;: un terrain de jeu personnel où la contrainte devient méthode.</p>
+            <a class="text-link" href="https://github.com/NoMetaNoMate" target="_blank" rel="noopener noreferrer">Voir le profil GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+
+        <ul class="principles">
+          <li class="principle" data-reveal>
+            <span class="principle__num">01</span>
+            <h3 class="principle__title">Contrainte</h3>
+            <p class="principle__text">Un alphabet réduit, une infinité de textures et de nuances.</p>
+          </li>
+          <li class="principle" data-reveal style="--reveal-delay: 90ms">
+            <span class="principle__num">02</span>
+            <h3 class="principle__title">Mouvement</h3>
+            <p class="principle__text">Des boucles de 7 à 20 secondes, sans début ni fin.</p>
+          </li>
+          <li class="principle" data-reveal style="--reveal-delay: 180ms">
+            <span class="principle__num">03</span>
+            <h3 class="principle__title">Silence</h3>
+            <p class="principle__text">Aucun son. Seule la trame dialogue avec la lumière.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- ───────────────────────────── FOOTER ───────────────────────────── -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__bar">
+        <p class="footer__kicker">Portfolio personnel — Vol. 01</p>
+        <div class="footer__links">
+          <a href="https://github.com/NoMetaNoMate" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+          <a href="#top">Haut de page <span aria-hidden="true">↑</span></a>
+        </div>
+      </div>
+      <p class="footer__giant" aria-hidden="true">NoMeta<span>NoMate</span><i>.</i></p>
+      <div class="footer__bottom">
+        <span>© 2026 NoMetaNoMate</span>
+        <span>UX/UI Designer</span>
+        <span>HTML · CSS · JS — sans framework</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ───────────────────────────── MODALE ───────────────────────────── -->
+  <dialog class="modal" id="piece-modal" aria-labelledby="modal-title" aria-describedby="modal-desc">
+    <div class="modal__shell">
+      <div class="modal__bar">
+        <div class="modal__bar-left">
+          <span class="brand-mark brand-mark--light" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span class="modal__brand">NoMetaNoMate</span>
+          <span class="modal__slash" aria-hidden="true">/</span>
+          <span class="modal__counter"><span id="modal-index">01</span>&nbsp;/&nbsp;09</span>
+        </div>
+        <div class="modal__bar-right">
+          <span class="modal__live" aria-hidden="true"><i></i> Projection</span>
+          <button type="button" class="modal__close" id="modal-close" aria-label="Fermer la modale">
+            <span>Fermer</span>
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="modal__content">
+        <div class="modal__stage">
+          <div class="modal__player">
+            <video id="modal-video" class="modal__video" controls muted loop playsinline preload="metadata" disablepictureinpicture></video>
+            <div class="modal__fallback" id="modal-fallback" hidden>
+              <p>La lecture est indisponible dans ce navigateur.</p>
+              <p>Téléchargez la pièce pour la visionner.</p>
+            </div>
+          </div>
+          <div class="modal__stage-foot" aria-hidden="true">
+            <span class="modal__status-wrap"><i class="modal__status-dot" id="modal-status-dot"></i><span id="modal-status">Prête à lire</span> — <span id="modal-time">00:00 / 00:00</span></span>
+            <span class="modal__keys"><kbd>←</kbd> <kbd>→</kbd> naviguer <span class="sep">/</span> <kbd>Échap</kbd> fermer</span>
+          </div>
+        </div>
+
+        <aside class="modal__info" aria-label="Détails de la pièce">
+          <div class="modal__info-scroll" id="modal-info-scroll">
+            <p class="modal__cat" id="modal-category">Original</p>
+            <h2 class="modal__title" id="modal-title">Scarlet <em>Darkness</em></h2>
+            <p class="modal__desc" id="modal-desc"></p>
+            <ul class="modal__tags" id="modal-tags" aria-label="Tags de la pièce"></ul>
+            <dl class="modal__specs" id="modal-specs"></dl>
+
+            <a class="modal__download" id="modal-download" href="#" download>
+              <span class="modal__download-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 11.5 12 16l4.5-4.5M5 20h14"/></svg>
+              </span>
+              <span class="modal__download-text">
+                <strong>Télécharger la pièce</strong>
+                <small id="modal-download-meta">MP4 · 1920 × 1080 · 14,2 Mo</small>
+              </span>
+              <span class="modal__download-arrow" aria-hidden="true">↗</span>
+            </a>
+            <p class="modal__credit" id="modal-credit"></p>
+          </div>
+
+          <nav class="modal__nav" aria-label="Navigation entre les pièces">
+            <button type="button" class="modal__nav-btn" id="modal-prev">
+              <span class="modal__nav-arrow" aria-hidden="true">←</span>
+              <span class="modal__nav-text"><small>Précédente</small><strong id="modal-prev-title">—</strong></span>
+            </button>
+            <button type="button" class="modal__nav-btn modal__nav-btn--next" id="modal-next">
+              <span class="modal__nav-text"><small>Suivante</small><strong id="modal-next-title">—</strong></span>
+              <span class="modal__nav-arrow" aria-hidden="true">→</span>
+            </button>
+          </nav>
+        </aside>
+      </div>
+    </div>
+  </dialog>
+
+  <noscript>
+    <div class="noscript-note">JavaScript est désactivé&nbsp;: la galerie reste visible, mais la lecture au survol, les filtres et la modale nécessitent JavaScript.</div>
+  </noscript>
+</body>
+</html>
