@@ -31,7 +31,7 @@ Portfolio personnel statique de **NoMetaNoMate**, UX/UI Designer. Une galerie é
 ## Optimisation du chargement
 
 - **Aucun `.mp4` n’est téléchargé au chargement initial** : toutes les balises `<video>` portent `preload="metadata"` et un poster WebP, mais leur source (`data-src`) n’est attachée qu’au premier survol (ou par la modale au clic).
-- Poids initial mesuré (HTML, CSS, JS, 4 polices, 9 posters WebP) : **≈ 860 Ko**, sans aucune requête vidéo.
+- Poids initial mesuré (HTML, CSS, JS, 4 polices, 9 posters WebP) : **moins de 900 Ko** (≈ 770 Ko mesurés sur GitHub Pages), sans aucune requête vidéo.
 - Sortie de survol : `pause()` puis retrait de la source et `load()`, ce qui annule les requêtes en cours et réaffiche le poster.
 - Les fichiers `.mp4` d’origine sont conservés tels quels, sans ré-encodage ni doublon.
 - Les vidéos sont silencieuses (aucune piste audio) et les fichiers 4K restent sous la limite de 100 Mo par fichier de GitHub.
