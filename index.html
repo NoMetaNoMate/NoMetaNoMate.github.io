@@ -68,11 +68,17 @@
           <a class="site-nav__ext" href="https://github.com/NoMetaNoMate" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
         </nav>
 
-        <button class="theme-toggle" id="theme-toggle" type="button" role="switch" aria-checked="false">
-          <span class="sr-only">Mode clair</span>
-          <span class="theme-toggle__label" id="theme-toggle-label" aria-hidden="true">Sombre</span>
-          <span class="theme-toggle__track" aria-hidden="true"><span class="theme-toggle__thumb"></span></span>
-        </button>
+        <div class="header-controls">
+          <button class="sound-toggle" id="sound-toggle-header" type="button" data-sound-toggle aria-pressed="false" aria-label="Son des pièces" title="Activer ou couper le son des pièces">
+            <span class="sound-toggle__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <span class="sound-toggle__text" aria-hidden="true">Son</span>
+          </button>
+          <button class="theme-toggle" id="theme-toggle" type="button" role="switch" aria-checked="false">
+            <span class="sr-only">Mode clair</span>
+            <span class="theme-toggle__label" id="theme-toggle-label" aria-hidden="true">Sombre</span>
+            <span class="theme-toggle__track" aria-hidden="true"><span class="theme-toggle__thumb"></span></span>
+          </button>
+        </div>
       </div>
     </div>
   </header>
@@ -99,7 +105,7 @@
             <dl class="hero__stats">
               <div class="hero__stat"><dt>Pièces</dt><dd>09</dd></div>
               <div class="hero__stat"><dt>Catégories</dt><dd>04</dd></div>
-              <div class="hero__stat"><dt>Son</dt><dd>00</dd></div>
+              <div class="hero__stat"><dt>Bandes son</dt><dd>09</dd></div>
             </dl>
 
             <a class="hero__scroll" href="#galerie">
@@ -414,7 +420,7 @@
 
         <div class="gallery__end">
           <span class="mono-note">Fin de l’index — 09 / 09</span>
-          <span class="mono-note">Boucles MP4 silencieuses · 1080p &amp; 4K</span>
+          <span class="mono-note">Boucles MP4 · 1080p, 4K &amp; bandes originales</span>
         </div>
       </div>
     </section>
@@ -433,7 +439,7 @@
           </div>
           <div class="about__copy" data-reveal style="--reveal-delay: 120ms">
             <p class="about__lead">Je conçois des interfaces numériques. Ici, j’explore la même exigence à contre-courant&nbsp;: construire une image entière avec quelques caractères.</p>
-            <p>Cette galerie rassemble neuf boucles silencieuses, pensées comme des pièces de typographie en mouvement. Pas de vente, pas de vitrine&nbsp;: un terrain de jeu personnel où la contrainte devient méthode.</p>
+            <p>Cette galerie rassemble neuf boucles, pensées comme des pièces de typographie en mouvement, chacune portée par sa propre bande originale. Pas de vente, pas de vitrine&nbsp;: un terrain de jeu personnel où la contrainte devient méthode.</p>
             <a class="text-link" href="https://github.com/NoMetaNoMate" target="_blank" rel="noopener noreferrer">Voir le profil GitHub <span aria-hidden="true">↗</span></a>
           </div>
         </div>
@@ -451,8 +457,8 @@
           </li>
           <li class="principle" data-reveal style="--reveal-delay: 180ms">
             <span class="principle__num">03</span>
-            <h3 class="principle__title">Silence</h3>
-            <p class="principle__text">Aucun son. Seule la trame dialogue avec la lumière.</p>
+            <h3 class="principle__title">Son</h3>
+            <p class="principle__text">Neuf bandes originales, activables d’un geste, jamais imposées.</p>
           </li>
         </ul>
       </div>
@@ -490,6 +496,10 @@
         </div>
         <div class="modal__bar-right">
           <span class="modal__live" aria-hidden="true"><i></i> Projection</span>
+          <button type="button" class="sound-toggle" id="sound-toggle-modal" data-sound-toggle aria-pressed="false" aria-label="Son des pièces" title="Activer ou couper le son des pièces">
+            <span class="sound-toggle__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <span class="sound-toggle__text" aria-hidden="true">Son</span>
+          </button>
           <button type="button" class="modal__close" id="modal-close" aria-label="Fermer la modale">
             <span>Fermer</span>
             <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
@@ -526,7 +536,7 @@
               </span>
               <span class="modal__download-text">
                 <strong>Télécharger la pièce</strong>
-                <small id="modal-download-meta">MP4 · 1920 × 1080 · 13,4 Mo</small>
+                <small id="modal-download-meta">MP4 · 1920 × 1080 · 13,7 Mo</small>
               </span>
               <span class="modal__download-arrow" aria-hidden="true">↗</span>
             </a>

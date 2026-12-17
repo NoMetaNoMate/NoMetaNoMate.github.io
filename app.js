@@ -24,8 +24,8 @@
       format: 'MP4 · H.264 · 30 i/s',
       resolution: '1920 × 1080',
       duration: '12,1 s',
-      size: '13,4 Mo',
-      credit: 'Création originale — boucle silencieuse.'
+      size: '13,7 Mo',
+      credit: 'Création originale.'
     },
     {
       id: 'aurora',
@@ -39,7 +39,7 @@
       format: 'MP4 · H.264 · 30 i/s',
       resolution: '1920 × 1080',
       duration: '10,0 s',
-      size: '10,3 Mo',
+      size: '10,6 Mo',
       credit: ''
     },
     {
@@ -54,7 +54,7 @@
       format: 'MP4 · H.264 · 30 i/s',
       resolution: '3840 × 2160',
       duration: '16,5 s',
-      size: '44,4 Mo',
+      size: '44,8 Mo',
       credit: 'Personnage : Malenia — Elden Ring (FromSoftware).'
     },
     {
@@ -69,7 +69,7 @@
       format: 'MP4 · H.264 · 60 i/s',
       resolution: '1920 × 1080',
       duration: '7,2 s',
-      size: '11,0 Mo',
+      size: '11,2 Mo',
       credit: 'Trame source : moewalls.com.'
     },
     {
@@ -84,7 +84,7 @@
       format: 'MP4 · H.264 · 30 i/s',
       resolution: '1920 × 1080',
       duration: '10,0 s',
-      size: '10,4 Mo',
+      size: '10,7 Mo',
       credit: ''
     },
     {
@@ -99,7 +99,7 @@
       format: 'MP4 · H.264 · 60 i/s',
       resolution: '1920 × 1080',
       duration: '15,3 s',
-      size: '27,2 Mo',
+      size: '27,5 Mo',
       credit: 'Personnage : Madara Uchiha — Naruto (Masashi Kishimoto) · trame source : moewalls.com.'
     },
     {
@@ -114,7 +114,7 @@
       format: 'MP4 · H.264 · 30 i/s',
       resolution: '1920 × 1080',
       duration: '10,0 s',
-      size: '8,1 Mo',
+      size: '8,3 Mo',
       credit: ''
     },
     {
@@ -129,7 +129,7 @@
       format: 'MP4 · H.264 · 30 i/s',
       resolution: '1920 × 1080',
       duration: '19,4 s',
-      size: '33,8 Mo',
+      size: '34,2 Mo',
       credit: 'Personnage : Vegeta — Dragon Ball (Akira Toriyama).'
     },
     {
@@ -144,7 +144,7 @@
       format: 'MP4 · H.264 · 30 i/s',
       resolution: '1920 × 1080',
       duration: '10,0 s',
-      size: '7,8 Mo',
+      size: '8,1 Mo',
       credit: ''
     }
   ];
@@ -469,6 +469,34 @@
   var modalCurrentId = null;
   var modalLoadToken = 0;
   var ignorePauseUntil = 0;
+  var modalAudioBlocked = false;
+
+  /* Son : préférence globale, coupée par défaut, jamais de lecture sonore au survol. */
+  var SOUND_KEY = 'nmm-sound';
+  var soundButtons = $all('[data-sound-toggle]');
+  var soundEnabled = false;
+  try { soundEnabled = localStorage.getItem(SOUND_KEY) === 'on'; } catch (e) { /* stockage indisponible */ }
+
+  function refreshSoundUI() {
+    var live = Boolean(soundEnabled && modalIsOpen && modalVideo && !modalVideo.muted && !modalVideo.paused && !modalVideo.ended);
+    soundButtons.forEach(function (button) {
+      button.setAttribute('aria-pressed', String(soundEnabled));
+      button.classList.toggle('is-live', live);
+    });
+  }
+
+  soundButtons.forEach(function (button) {
+    button.addEventListener('click', function () {
+      soundEnabled = !soundEnabled;
+      try { localStorage.setItem(SOUND_KEY, soundEnabled ? 'on' : 'off'); } catch (e) { /* ignoré */ }
+      if (modalIsOpen && modalVideo) {
+        modalAudioBlocked = false;
+        modalVideo.muted = !soundEnabled;
+      }
+      refreshSoundUI();
+    });
+  });
+  refreshSoundUI();
 
   function formatTime(seconds) {
     if (!isFinite(seconds) || seconds < 0) return '00:00';
@@ -497,13 +525,17 @@
     modalLoadToken += 1;
     var token = modalLoadToken;
     ignorePauseUntil = performance.now() + 220;
+    modalAudioBlocked = false;
 
     if (modalFallback) modalFallback.hidden = true;
     try { modalVideo.pause(); } catch (e) { /* ignoré */ }
 
     modalVideo.poster = piece.poster;
     modalVideo.src = encodeURI(piece.file);
+    modalVideo.muted = !soundEnabled;
     modalVideo.load();
+    modalVideo.muted = !soundEnabled;
+    refreshSoundUI();
 
     if (modalTime) modalTime.textContent = '00:00 / 00:00';
     setModalStatus('Chargement…', false);
@@ -513,6 +545,7 @@
       playPromise = modalVideo.play();
     } catch (err) {
       setModalStatus('Prête à lire', false);
+      refreshSoundUI();
       return;
     }
 
@@ -521,10 +554,30 @@
         if (token === modalLoadToken && modalIsOpen) {
           modalVideo.loop = true;
           setModalStatus('Lecture en cours', true);
+          refreshSoundUI();
         }
       }).catch(function (err) {
         if (token !== modalLoadToken || !modalIsOpen) return;
-        if (err && err.name === 'NotAllowedError') setModalStatus('Prête à lire', false);
+        if (err && err.name === 'NotAllowedError') {
+          if (!modalVideo.muted) {
+            // Lecture sonore refusée sans geste utilisateur (lien profond) :
+            // secours muet, le premier geste dans la modale rétablit le son.
+            modalAudioBlocked = true;
+            modalVideo.muted = true;
+            refreshSoundUI();
+            var retry = modalVideo.play();
+            if (retry && typeof retry.then === 'function') {
+              retry.catch(function () {
+                if (token !== modalLoadToken || !modalIsOpen) return;
+                setModalStatus('Prête à lire', false);
+                refreshSoundUI();
+              });
+            }
+          } else {
+            setModalStatus('Prête à lire', false);
+            refreshSoundUI();
+          }
+        }
       });
     }
   }
@@ -561,7 +614,7 @@
         ['Résolution', piece.resolution],
         ['Durée', piece.duration],
         ['Poids', piece.size],
-        ['Audio', 'Aucun — silencieux']
+        ['Audio', 'Bande originale — AAC 192 kbps']
       ].forEach(function (row) {
         var wrapper = document.createElement('div');
         wrapper.className = 'modal__spec-row';
@@ -583,7 +636,7 @@
     if (modalDownloadMeta) {
       modalDownloadMeta.textContent = 'MP4 · ' + piece.resolution + ' · ' + piece.size;
     }
-    if (modalCredit) modalCredit.textContent = piece.credit || '';
+    if (modalCredit) modalCredit.textContent = [piece.credit, 'Son : composition originale.'].filter(Boolean).join(' · ');
 
     var prev = PIECES[(index - 1 + PIECES.length) % PIECES.length];
     var next = PIECES[(index + 1) % PIECES.length];
@@ -635,7 +688,9 @@
     modalIsOpen = false;
     modalLoadToken += 1;
     modalCurrentId = null;
+    modalAudioBlocked = false;
     root.classList.remove('modal-open');
+    refreshSoundUI();
 
     try { modalVideo.pause(); } catch (e) { /* ignoré */ }
     modalVideo.removeAttribute('src');
@@ -686,15 +741,31 @@
         modalIsOpen = false;
         root.classList.remove('modal-open');
       }
+      refreshSoundUI();
     });
+
+    // Si un lien profond a lancé la lecture muette faute de geste utilisateur,
+    // le premier appui ou touche clavier dans la modale rétablit le son.
+    function unmuteIfBlocked() {
+      if (!modalIsOpen || !soundEnabled || !modalAudioBlocked) return;
+      if (modalVideo && modalVideo.muted) {
+        modalAudioBlocked = false;
+        modalVideo.muted = false;
+        refreshSoundUI();
+      }
+    }
+    modal.addEventListener('pointerdown', unmuteIfBlocked, true);
+    modal.addEventListener('keydown', unmuteIfBlocked, true);
 
     modalVideo.addEventListener('play', function () {
       if (modalIsOpen) setModalStatus('Lecture en cours', true);
+      refreshSoundUI();
     });
     modalVideo.addEventListener('playing', function () {
       if (!modalIsOpen) return;
       if (modalFallback) modalFallback.hidden = true;
       setModalStatus('Lecture en cours', true);
+      refreshSoundUI();
     });
     modalVideo.addEventListener('waiting', function () {
       if (modalIsOpen) setModalStatus('Chargement…', false);
@@ -705,7 +776,9 @@
       if (modalVideo.ended) return;
       if (!modalVideo.currentSrc) return;
       setModalStatus('En pause', false);
+      refreshSoundUI();
     });
+    modalVideo.addEventListener('volumechange', refreshSoundUI);
     modalVideo.addEventListener('loadedmetadata', refreshModalTime);
     modalVideo.addEventListener('durationchange', refreshModalTime);
     modalVideo.addEventListener('timeupdate', refreshModalTime);
