@@ -344,6 +344,7 @@ em { font-style: italic; }
   display: inline-flex;
   align-items: center;
   gap: 10px;
+  min-height: 44px;
   padding: 4px 0;
   flex: none;
 }
@@ -692,6 +693,7 @@ em { font-style: italic; }
 }
 .filters { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
 .filter {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -707,6 +709,15 @@ em { font-style: italic; }
   white-space: nowrap;
   color: var(--ink);
   transition: background-color 0.28s ease, color 0.28s ease, border-color 0.28s ease, transform 0.28s var(--ease-out);
+}
+/* Zone tactile de 44 px de haut sans épaissir la pilule */
+.filter::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -7px;
+  bottom: -7px;
 }
 .filter__count {
   font-size: 9px;
@@ -1207,6 +1218,7 @@ html.modal-open body { overflow: hidden; }
   animation: pulse-dot 2s ease-in-out infinite;
 }
 .modal__close {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 9px;
@@ -1221,6 +1233,14 @@ html.modal-open body { overflow: hidden; }
   text-transform: uppercase;
   color: #F2F0EB;
   transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+.modal__close::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -5px;
+  bottom: -5px;
 }
 .modal__close:hover { background: #FF3B3B; border-color: #FF3B3B; color: #fff; }
 
@@ -1666,6 +1686,31 @@ html.theme-transition *::after {
   .footer__bar { flex-wrap: wrap; }
 }
 
+/* Téléphones en paysage : la modale garde une grande vidéo et un panneau lisible */
+@media (max-height: 520px) and (orientation: landscape) and (min-width: 681px) {
+  .modal__bar { height: 52px; padding-inline: 18px; }
+  .modal__live { display: none; }
+  .modal__close { height: 34px; }
+  .modal__content { grid-template-columns: minmax(0, 1fr) 300px; }
+  .modal__stage { padding: 10px 14px; }
+  .modal__player {
+    width: min(100%, calc(177.78vh - 128px));
+    width: min(100%, calc(177.78dvh - 128px));
+  }
+  .modal__stage-foot { display: none; }
+  .modal__info-scroll { padding: 16px 22px 14px; }
+  .modal__title { margin-top: 9px; font-size: clamp(1.95rem, 4.2vw, 2.5rem); }
+  .modal__desc { margin-top: 10px; font-size: 13.5px; line-height: 1.52; }
+  .modal__tags { margin-top: 12px; }
+  .modal__specs { margin-top: 14px; }
+  .modal__spec-row { padding: 6px 0 5px; }
+  .modal__download { margin-top: 14px; padding: 9px 11px; gap: 10px; }
+  .modal__download-icon { width: 32px; height: 32px; }
+  .modal__credit { margin-top: 10px; }
+  .modal__nav-btn { padding: 9px 13px; }
+  .modal__nav-text strong { font-size: 11px; }
+}
+
 @media (max-width: 680px) {
   .hero { padding-top: calc(var(--header-h) + 1.4rem); padding-bottom: 2.2rem; }
   .hero__meta .mono-note { display: none; }
@@ -1690,8 +1735,9 @@ html.theme-transition *::after {
     flex-wrap: nowrap;
     width: 100%;
     overflow-x: auto;
-    padding-bottom: 2px;
-    margin-bottom: -2px;
+    /* Le padding vertical intègre la zone tactile de 44 px des pilules dans le conteneur scrollable */
+    padding-block: 7px;
+    margin-block: -7px;
     scrollbar-width: none;
     -ms-overflow-style: none;
     -webkit-overflow-scrolling: touch;
