@@ -17,14 +17,14 @@
       num: '01',
       title: { lead: 'Scarlet', accent: 'Darkness' },
       category: 'original',
-      description: 'Une silhouette d’argent se découpe dans un vacarme de rouge. Entre figure et abstraction, cette pièce originale joue sur la tension du contraste et le vertige de la trame.',
+      description: 'Une silhouette d’argent se découpe dans une nuée de braises rouges. Entre figure et abstraction, cette pièce originale joue sur la tension du contraste et le vertige de la trame.',
       tags: ['Original', 'Rouge', 'Silhouette', 'Abstrait'],
       file: 'scarlet-darkness-ascii-1080p.mp4',
       poster: 'assets/posters/scarlet-darkness.webp',
       format: 'MP4 · H.264 · 30 i/s',
       resolution: '1920 × 1080',
-      duration: '12,6 s',
-      size: '14,2 Mo',
+      duration: '12,1 s',
+      size: '13,4 Mo',
       credit: 'Création originale — boucle silencieuse.'
     },
     {
@@ -39,7 +39,7 @@
       format: 'MP4 · H.264 · 30 i/s',
       resolution: '1920 × 1080',
       duration: '10,0 s',
-      size: '13,7 Mo',
+      size: '10,3 Mo',
       credit: ''
     },
     {
@@ -53,8 +53,8 @@
       poster: 'assets/posters/malenia.webp',
       format: 'MP4 · H.264 · 30 i/s',
       resolution: '3840 × 2160',
-      duration: '17,0 s',
-      size: '74,9 Mo',
+      duration: '16,5 s',
+      size: '44,4 Mo',
       credit: 'Personnage : Malenia — Elden Ring (FromSoftware).'
     },
     {
@@ -68,8 +68,8 @@
       poster: 'assets/posters/goth-girl.webp',
       format: 'MP4 · H.264 · 60 i/s',
       resolution: '1920 × 1080',
-      duration: '7,7 s',
-      size: '15,1 Mo',
+      duration: '7,2 s',
+      size: '11,0 Mo',
       credit: 'Trame source : moewalls.com.'
     },
     {
@@ -84,7 +84,7 @@
       format: 'MP4 · H.264 · 30 i/s',
       resolution: '1920 × 1080',
       duration: '10,0 s',
-      size: '9,5 Mo',
+      size: '10,4 Mo',
       credit: ''
     },
     {
@@ -98,8 +98,8 @@
       poster: 'assets/posters/madara.webp',
       format: 'MP4 · H.264 · 60 i/s',
       resolution: '1920 × 1080',
-      duration: '15,8 s',
-      size: '33,3 Mo',
+      duration: '15,3 s',
+      size: '27,2 Mo',
       credit: 'Personnage : Madara Uchiha — Naruto (Masashi Kishimoto) · trame source : moewalls.com.'
     },
     {
@@ -114,7 +114,7 @@
       format: 'MP4 · H.264 · 30 i/s',
       resolution: '1920 × 1080',
       duration: '10,0 s',
-      size: '6,4 Mo',
+      size: '8,1 Mo',
       credit: ''
     },
     {
@@ -128,8 +128,8 @@
       poster: 'assets/posters/vegeta.webp',
       format: 'MP4 · H.264 · 30 i/s',
       resolution: '1920 × 1080',
-      duration: '20,0 s',
-      size: '50,7 Mo',
+      duration: '19,4 s',
+      size: '33,8 Mo',
       credit: 'Personnage : Vegeta — Dragon Ball (Akira Toriyama).'
     },
     {
@@ -144,7 +144,7 @@
       format: 'MP4 · H.264 · 30 i/s',
       resolution: '1920 × 1080',
       duration: '10,0 s',
-      size: '6,2 Mo',
+      size: '7,8 Mo',
       credit: ''
     }
   ];
